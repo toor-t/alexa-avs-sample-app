@@ -14,8 +14,8 @@ package com.amazon.alexa.avs;
 
 import com.amazon.alexa.avs.config.ObjectMapperFactory;
 
-import org.codehaus.jackson.map.ObjectReader;
-import org.codehaus.jackson.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectReader;
+import com.fasterxml.jackson.core.type.TypeReference;
 
 import java.util.List;
 

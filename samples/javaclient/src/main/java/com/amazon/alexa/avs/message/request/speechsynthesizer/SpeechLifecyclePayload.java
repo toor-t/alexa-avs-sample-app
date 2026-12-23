@@ -15,7 +15,7 @@ package com.amazon.alexa.avs.message.request.speechsynthesizer;
 
 import com.amazon.alexa.avs.message.Payload;
 
-import org.codehaus.jackson.map.annotate.JsonSerialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 @JsonSerialize(include = JsonSerialize.Inclusion.NON_NULL)
 public final class SpeechLifecyclePayload extends Payload {

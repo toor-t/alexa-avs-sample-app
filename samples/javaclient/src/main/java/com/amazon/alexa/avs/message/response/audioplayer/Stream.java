@@ -14,7 +14,7 @@ package com.amazon.alexa.avs.message.response.audioplayer;
 
 import com.amazon.alexa.avs.message.response.ProgressReport;
 
-import org.codehaus.jackson.annotate.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.io.InputStream;
 
