@@ -25,9 +25,8 @@ import javax.swing.JTextArea;
 import javax.swing.Scrollable;
 import javax.swing.border.EmptyBorder;
 
-import org.codehaus.jackson.JsonNode;
-import org.codehaus.jackson.map.ObjectMapper;
-import org.codehaus.jackson.map.SerializationConfig;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -115,8 +114,7 @@ public class CardPanel extends JPanel implements Scrollable {
             ObjectMapper mapper = new ObjectMapper();
             JsonNode message = mapper.readTree(rawMessage);
             JsonNode payload = message.get("payload");
-            mapper.enable(SerializationConfig.Feature.INDENT_OUTPUT);
-            rawPayload = mapper.writeValueAsString(payload);
+            rawPayload = mapper.writerWithDefaultPrettyPrinter().writeValueAsString(payload);
         } catch (IOException e) {
             log.warn("Error parsing raw payload from JsonNode.");
             return;

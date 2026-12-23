@@ -12,7 +12,7 @@
  */
 package com.amazon.alexa.avs.exception;
 
-import org.codehaus.jackson.JsonProcessingException;
+import com.fasterxml.jackson.core.JsonProcessingException;
 
 public class AVSJsonProcessingException extends JsonProcessingException {
 

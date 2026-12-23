@@ -33,10 +33,8 @@ import org.apache.commons.fileupload.MultipartStream;
 import org.apache.commons.fileupload.MultipartStream.MalformedStreamException;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.codehaus.jackson.JsonGenerationException;
-import org.codehaus.jackson.JsonProcessingException;
-import org.codehaus.jackson.map.JsonMappingException;
-import org.codehaus.jackson.map.ObjectWriter;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectWriter;
 import org.eclipse.jetty.client.HttpClient;
 import org.eclipse.jetty.client.api.ContentProvider;
 import org.eclipse.jetty.client.api.Request;
@@ -352,12 +350,10 @@ public class AVSClient implements ConnectionListener {
      * Send an event with a {@link RequestBody}.
      *
      * @param body
-     * @throws JsonMappingException
-     * @throws JsonGenerationException
      * @throws IOException
      */
     public void sendEvent(RequestBody body)
-            throws JsonGenerationException, JsonMappingException, IOException {
+            throws JsonProcessingException, IOException {
         sendEvent(body, null);
     }
 
@@ -366,12 +362,10 @@ public class AVSClient implements ConnectionListener {
      *
      * @param body
      * @param listener
-     * @throws JsonMappingException
-     * @throws JsonGenerationException
      * @throws IOException
      */
     public void sendEvent(RequestBody body, RequestListener listener)
-            throws JsonGenerationException, JsonMappingException, IOException {
+            throws JsonProcessingException, IOException {
         MultipartContentProvider multipartContent = new MultipartContentProvider();
         multipartContent.addPart(METADATA_NAME, createMetadataContent(body));
 
@@ -391,7 +385,7 @@ public class AVSClient implements ConnectionListener {
      */
     public void sendEvent(RequestBody body, InputStream inputStream, RequestListener listener,
             AudioInputFormat audiotype)
-            throws JsonGenerationException, JsonMappingException, IOException {
+            throws JsonProcessingException, IOException {
 
         AudioInputStreamContentProvider audioContent =
                 new AudioInputStreamContentProvider(audiotype, inputStream);
@@ -423,7 +417,7 @@ public class AVSClient implements ConnectionListener {
     }
 
     private StringContentProvider createMetadataContent(RequestBody body)
-            throws JsonGenerationException, JsonMappingException, IOException {
+            throws JsonProcessingException, IOException {
         ObjectWriter writer = ObjectMapperFactory.getObjectWriter();
         log.info("Request metadata: \n{}",
                 writer.withDefaultPrettyPrinter().writeValueAsString(body));

@@ -16,10 +16,8 @@ import com.amazon.alexa.avs.message.DialogRequestIdHeader;
 import com.amazon.alexa.avs.message.Header;
 import com.amazon.alexa.avs.message.Message;
 
-import org.codehaus.jackson.JsonNode;
-import org.codehaus.jackson.JsonParseException;
-import org.codehaus.jackson.annotate.JsonIgnore;
-import org.codehaus.jackson.map.JsonMappingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.io.IOException;
 
@@ -29,7 +27,7 @@ public class Directive extends Message {
     private final String dialogRequestId;
 
     public Directive(Header header, JsonNode payload, String rawMessage)
-            throws JsonParseException, JsonMappingException, IOException {
+            throws IOException {
         super(header, payload, rawMessage);
         dialogRequestId = extractDialogRequestId();
     }

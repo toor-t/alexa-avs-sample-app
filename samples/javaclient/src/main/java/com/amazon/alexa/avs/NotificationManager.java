@@ -17,8 +17,8 @@ import com.amazon.alexa.avs.message.response.notifications.SetIndicator;
 import com.amazon.alexa.avs.message.response.notifications.SetIndicator.Asset;
 
 import org.apache.commons.io.IOUtils;
-import org.codehaus.jackson.map.ObjectReader;
-import org.codehaus.jackson.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectReader;
+import com.fasterxml.jackson.core.type.TypeReference;
 import org.eclipse.jetty.util.ssl.SslContextFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

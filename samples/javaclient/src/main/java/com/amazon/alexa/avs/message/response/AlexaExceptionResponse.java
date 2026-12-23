@@ -16,16 +16,14 @@ import com.amazon.alexa.avs.exception.AlexaSystemException;
 import com.amazon.alexa.avs.message.Header;
 import com.amazon.alexa.avs.message.Message;
 
-import org.codehaus.jackson.JsonNode;
-import org.codehaus.jackson.JsonParseException;
-import org.codehaus.jackson.map.JsonMappingException;
+import com.fasterxml.jackson.databind.JsonNode;
 
 import java.io.IOException;
 
 public class AlexaExceptionResponse extends Message {
 
     public AlexaExceptionResponse(Header header, JsonNode payload, String rawMessage)
-            throws JsonParseException, JsonMappingException, IOException {
+            throws IOException {
         super(header, payload, rawMessage);
     }
 

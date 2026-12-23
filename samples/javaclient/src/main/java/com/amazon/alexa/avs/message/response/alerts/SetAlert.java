@@ -15,7 +15,7 @@ package com.amazon.alexa.avs.message.response.alerts;
 import com.amazon.alexa.avs.DateUtils;
 import com.amazon.alexa.avs.message.Payload;
 
-import org.codehaus.jackson.annotate.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.time.ZonedDateTime;
 

@@ -18,17 +18,15 @@ import com.amazon.alexa.avs.message.Message.MessageDeserializer;
 import com.amazon.alexa.avs.message.response.AlexaExceptionResponse;
 import com.amazon.alexa.avs.message.response.Directive;
 
-import org.codehaus.jackson.JsonNode;
-import org.codehaus.jackson.JsonParseException;
-import org.codehaus.jackson.JsonParser;
-import org.codehaus.jackson.JsonProcessingException;
-import org.codehaus.jackson.annotate.JsonIgnore;
-import org.codehaus.jackson.map.DeserializationContext;
-import org.codehaus.jackson.map.JsonDeserializer;
-import org.codehaus.jackson.map.JsonMappingException;
-import org.codehaus.jackson.map.ObjectReader;
-import org.codehaus.jackson.map.annotate.JsonDeserialize;
-import org.codehaus.jackson.node.ObjectNode;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
+import com.fasterxml.jackson.databind.ObjectReader;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -50,7 +48,7 @@ public abstract class Message {
     private String rawMessage;
 
     protected Message(Header header, JsonNode payload, String rawMessage)
-            throws JsonParseException, JsonMappingException, IOException {
+            throws IOException {
 
         this.header = header;
         try {
@@ -143,7 +141,7 @@ public abstract class Message {
         }
 
         private Message createMessage(Header header, JsonNode payload, String rawMessage)
-                throws JsonParseException, JsonMappingException, IOException {
+                throws IOException {
             if (AVSAPIConstants.System.NAMESPACE.equals(header.getNamespace())
                     && AVSAPIConstants.System.Exception.NAME.equals(header.getName())) {
                 return new AlexaExceptionResponse(header, payload, rawMessage);
